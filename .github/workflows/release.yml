@@ -106,7 +106,7 @@ jobs:
           cat /tmp/runs.txt
           echo "CI verified green on $SHA"
 
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
           cache: true
@@ -142,7 +142,7 @@ jobs:
         # WHY THE SBOM EXISTS AT ALL: the Cyber Resilience Act will require it,
         # but the immediate reason is that an operator must be able to say what
         # runs on their machine — and prove it.
-        uses: anchore/sbom-action/download-syft@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           syft-version: v1.55.0
 
@@ -165,7 +165,7 @@ jobs:
         # critical, fixable vulnerability stops the release — better no release
         # than one shipped with a known, correctable hole.
         id: grype-amd64
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           sbom: "dist/ceffio-linux-amd64.cdx.json"
           severity-cutoff: critical
@@ -178,7 +178,7 @@ jobs:
 
       - name: Scan the SBOMs with Grype (arm64)
         id: grype-arm64
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           sbom: "dist/ceffio-linux-arm64.cdx.json"
           severity-cutoff: critical
