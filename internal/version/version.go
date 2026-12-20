@@ -181,7 +181,12 @@ var Registry = []Composant{
 		// docs/stalwart-1.0.md, and the plan refuses the bump for a RUNNING
 		// component until --allow-major-migration is passed. Bumping this pin
 		// without migrating first leaves the mail pod in CrashLoopBackOff.
-		Nom: "stalwart", Image: "docker.io/stalwartlabs/stalwart:v1.0.3@sha256:73c684a84c24f5b4206ec266a8deb8986fe44a9f623997e07f084388d943c8bd",
+		//
+		// 1.x → 1.x IS MIGRATED IN PLACE: a store created by 1.0.3 and booted
+		// on 1.3.1 answers /healthz/live after the server's own migration.
+		// The permissions that 1.2 and 1.3 add to the default roles are added
+		// by STALWART_UPDATE_ROLE_PERMISSIONS=true, set in the Deployment.
+		Nom: "stalwart", Image: "docker.io/stalwartlabs/stalwart:v1.3.1@sha256:da0483a0799aee8ceba5233e85c89ca7aff26ad07c4b14aeab4c56a2e37d402a",
 		Module: "internal/mail", Role: "mail: inbound SMTP, IMAP, filters", Licence: "AGPL-3.0-only",
 	},
 	{

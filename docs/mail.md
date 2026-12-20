@@ -23,7 +23,7 @@ own ServiceAccount.
 
 | Object | Role |
 |---|---|
-| Deployment `stalwart` | The mail server, image `docker.io/stalwartlabs/stalwart:v1.0.3` pinned by digest, `strategy: Recreate` (one writer on the store) |
+| Deployment `stalwart` | The mail server, image `docker.io/stalwartlabs/stalwart:v1.3.1` pinned by digest, `strategy: Recreate` (one writer on the store) |
 | PVC `stalwart-data` | The mailboxes, 20 GiB by default, `ReadWriteOnce` |
 | Service `stalwart` | ClusterIP, ports 25, 465, 993, 8080 — what the cluster itself uses |
 | Service `stalwart-public` | LoadBalancer, `externalTrafficPolicy: Local`, port 25 always, plus 465 and 993 when external clients are allowed |
