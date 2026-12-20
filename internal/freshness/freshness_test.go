@@ -105,6 +105,8 @@ func TestComparaisonDesTags(t *testing.T) {
 		{"2.7.1", "2.7", true},
 		{"2.7", "2.7.0", false}, // un zéro de fin n'est pas une version
 		{"4.18.0", "4.18", false},
+		{"20261029_171813", "20261014_095932", true},
+		{"20261014_095932", "20261029_171813", false},
 	}
 	for _, c := range cas {
 		a, _, okA := decoupe(c.candidat)
@@ -115,6 +117,24 @@ func TestComparaisonDesTags(t *testing.T) {
 		if got := plusGrand(a, b); got != c.plusGrand {
 			t.Errorf("plusGrand(%q, %q) = %v, attendu %v", c.candidat, c.reference, got, c.plusGrand)
 		}
+	}
+}
+
+// TestLesEtiquettesDeDateDeTalkRecordingSontComparees: le relevé du 15 décembre
+// laissait talk-recording « à décider » alors que le registre publie une date
+// plus récente (20261218_164617). Le souligné sépare le jour de l'heure.
+func TestLesEtiquettesDeDateDeTalkRecordingSontComparees(t *testing.T) {
+	src := fauxDepot{tags: map[string][]string{
+		"docker.io/nextcloud/aio-talk-recording": {"20261029_171813", "20261218_164617", "20261029_150718"},
+	}}
+	obs := Comparer(context.Background(), src, []version.Composant{
+		{Nom: "talk-recording", Image: "docker.io/nextcloud/aio-talk-recording:20261029_171813@sha256:aaaa"},
+	})
+	if obs[0].Note != "" {
+		t.Fatalf("note = %q, une étiquette de date est comparable", obs[0].Note)
+	}
+	if !obs[0].PlusRecente || obs[0].Recente != "20261218_164617" {
+		t.Errorf("observé %+v, attendu 20261218_164617 plus récent", obs[0])
 	}
 }
 
