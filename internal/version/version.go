@@ -115,15 +115,15 @@ type Composant struct {
 // VerifierCoherence() function checks it and the test verifies it.
 var Registry = []Composant{
 	{
-		Nom: "keycloak", Image: "quay.io/keycloak/keycloak:26.8.2@sha256:3879c623248408de29a5303178b5816c77e8dfef3890c361f8c0bbeaa979ba3b",
+		Nom: "keycloak", Image: "quay.io/keycloak/keycloak:26.8.3-0@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
 		Module: "internal/identity", Role: "identity, OIDC SSO", Licence: "Apache-2.0",
 	},
 	{
-		Nom: "nextcloud", Image: "docker.io/library/nextcloud:35.0.2@sha256:d88929dc8386420b8963f86cabb667fdaf733eef9dcf8fc98e226801a32c023c",
+		Nom: "nextcloud", Image: "docker.io/library/nextcloud:35.0.4@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc",
 		Module: "internal/files", Role: "files and documents", Licence: "AGPL-3.0-or-later",
 	},
 	{
-		Nom: "talk-signaling", Image: "docker.io/strukturag/nextcloud-spreed-signaling:2.1.1@sha256:b306eae9d1e62c4b2eaf10a6683dfe1fe76b833bd0f68d1606861e33aff5bca1",
+		Nom: "talk-signaling", Image: "docker.io/strukturag/nextcloud-spreed-signaling:2.2.1@sha256:af696b8f5b71d4f3e76f952cadd0484fafced9538938abd452d7903faa50a38a",
 		Module: "internal/talk", Role: "Talk: session coordination", Licence: "AGPL-3.0-or-later",
 	},
 	{
@@ -154,15 +154,15 @@ var Registry = []Composant{
 		Module: "internal/recording", Role: "server-side call recording for Talk", Licence: "AGPL-3.0-or-later",
 	},
 	{
-		Nom: "coturn", Image: "docker.io/coturn/coturn:4.18@sha256:bbefd3e1fdfdc0d58770fe01b581fd8b00d9f3a5580d00acb77cf719a6bc78e3",
+		Nom: "coturn", Image: "docker.io/coturn/coturn:4.19.2@sha256:ccdbc51e6f072130b0fc9eebda21f8d026d0a25581746c52557e887818011a3f",
 		Module: "internal/talk", Role: "Talk: TURN/STUN relay", Licence: "BSD-3-Clause",
 	},
 	{
-		Nom: "nats", Image: "docker.io/library/nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50",
+		Nom: "nats", Image: "docker.io/library/nats:2.15.4@sha256:a12897667ebef56d372cf2d3cc18bdea3491c1af362e641e28668f71e83fe23d",
 		Module: "internal/talk", Role: "Talk: signaling messaging", Licence: "Apache-2.0",
 	},
 	{
-		Nom: "openbao", Image: "docker.io/openbao/openbao:2.7.2@sha256:5046911075e137e154ce49ab051502f4ec7cf367d484ae4a4dce665d9b90561f",
+		Nom: "openbao", Image: "docker.io/openbao/openbao:2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908",
 		Module: "internal/vault", Role: "secrets vault: centralization, rotation, audit", Licence: "MPL-2.0",
 	},
 	{
@@ -170,7 +170,7 @@ var Registry = []Composant{
 		Module: "internal/office", Role: "document editing", Licence: "AGPL-3.0-or-later",
 	},
 	{
-		Nom: "valkey", Image: "docker.io/valkey/valkey:9.2@sha256:247b5e730bdc9dc29fddb8274d1731b203a1a1a46af63eae3a9d55b4bf74853f",
+		Nom: "valkey", Image: "docker.io/valkey/valkey:9.2.2@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91",
 		Module: "internal/data", Role: "cache and shared state", Licence: "BSD-3-Clause",
 	},
 	{
@@ -215,7 +215,7 @@ var Registry = []Composant{
 	// manager the page does not need, and the scanned attack surface of a
 	// public-facing container is the whole argument.
 	{
-		Nom: "nginx", Image: "docker.io/library/nginx:1.29.8-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de",
+		Nom: "nginx", Image: "docker.io/library/nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8",
 		Module: "internal/modules/website",
 		Role:   "Serve the static landing page of the optional website module, nothing else", Licence: "BSD-2-Clause",
 	},
