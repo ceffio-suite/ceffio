@@ -366,6 +366,17 @@ spec:
           . /secrets/env
           set +a
           exec /usr/local/bin/stalwart --config /etc/stalwart/config.json
+        env:
+        # THE DEFAULT ROLES OF AN EXISTING SERVER DO NOT GAIN THE PERMISSIONS OF
+        # A LATER RELEASE BY THEMSELVES. 1.2 and 1.3 add permission families
+        # (mail rules, branding, booking pages…) to the default roles, and the
+        # server adds them at startup only when this variable is set. It stays
+        # set: Ceffio replays the Deployment at every upgrade, and the server
+        # writes a role only when it lacks a permission — a restart with the
+        # variable set changes nothing. (Upstream says remove it after the
+        # first restart; Ceffio has no step to remove it, and it removes no
+        # default-role permission of its own.)
+        - {name: STALWART_UPDATE_ROLE_PERMISSIONS, value: "true"}
         volumeMounts:
         # Paths from the official image: /etc/stalwart (config) and
         # /var/lib/stalwart (data). Mounting elsewhere left the data INSIDE the
