@@ -150,7 +150,7 @@ var Registry = []Composant{
 		// part of Nextcloud AIO. We pin an exact date rather than "latest" —
 		// a floating tag would make an installation non-reproducible, which is
 		// the rule this file enforces.
-		Nom: "talk-recording", Image: "docker.io/nextcloud/aio-talk-recording:20261029_171813@sha256:4c706359e025640c2415fd0321b0ed8b4cd3a8b154193eb170343bb1ed8f089d",
+		Nom: "talk-recording", Image: "docker.io/nextcloud/aio-talk-recording:20261218_164617@sha256:7b9337e9834e3c926bd476e39d2845a2e271cd6981c86b0ad00c983bafb6ff3d",
 		Module: "internal/recording", Role: "server-side call recording for Talk", Licence: "AGPL-3.0-or-later",
 	},
 	{
