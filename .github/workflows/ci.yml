@@ -330,12 +330,18 @@ jobs:
         # THE LAST RELEASE, NOT `latest`: `latest` follows the newest stable tag,
         # but the weekly job must report on what an operator is running today —
         # which is the last published release.
+        #
+        # -R: THIS JOB NEVER CHECKS THE REPOSITORY OUT. Without a directory to
+        # infer the repository from, `gh release view` dies with "fatal: not a
+        # git repository" — seven scheduled runs in a row failed here, before
+        # scanning anything. Naming it is enough: the token already has
+        # `contents: read`, and the release lookup needs no clone.
         id: cibles
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          TAG="$(gh release view --json tagName -q .tagName)"
+          TAG="$(gh release view -R "${GITHUB_REPOSITORY}" --json tagName -q .tagName)"
           VERSION="${TAG#v}"
           echo "console=ghcr.io/ceffio-suite/ceffio:${VERSION}" >> "$GITHUB_OUTPUT"
           echo "capture=ghcr.io/ceffio-suite/ceffio-capture:latest" >> "$GITHUB_OUTPUT"
