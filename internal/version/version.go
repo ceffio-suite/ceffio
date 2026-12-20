@@ -115,15 +115,15 @@ type Composant struct {
 // VerifierCoherence() function checks it and the test verifies it.
 var Registry = []Composant{
 	{
-		Nom: "keycloak", Image: "quay.io/keycloak/keycloak:26.8.2@sha256:3879c623248408de29a5303178b5816c77e8dfef3890c361f8c0bbeaa979ba3b",
+		Nom: "keycloak", Image: "quay.io/keycloak/keycloak:26.8.3-0@sha256:d4b6ba7b426d96b94d4b47d631d6eaa435c86a4857785491522aec92c51bc222",
 		Module: "internal/identity", Role: "identity, OIDC SSO", Licence: "Apache-2.0",
 	},
 	{
-		Nom: "nextcloud", Image: "docker.io/library/nextcloud:35.0.2@sha256:d88929dc8386420b8963f86cabb667fdaf733eef9dcf8fc98e226801a32c023c",
+		Nom: "nextcloud", Image: "docker.io/library/nextcloud:35.0.4@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc",
 		Module: "internal/files", Role: "files and documents", Licence: "AGPL-3.0-or-later",
 	},
 	{
-		Nom: "talk-signaling", Image: "docker.io/strukturag/nextcloud-spreed-signaling:2.1.1@sha256:b306eae9d1e62c4b2eaf10a6683dfe1fe76b833bd0f68d1606861e33aff5bca1",
+		Nom: "talk-signaling", Image: "docker.io/strukturag/nextcloud-spreed-signaling:2.2.1@sha256:af696b8f5b71d4f3e76f952cadd0484fafced9538938abd452d7903faa50a38a",
 		Module: "internal/talk", Role: "Talk: session coordination", Licence: "AGPL-3.0-or-later",
 	},
 	{
@@ -150,19 +150,19 @@ var Registry = []Composant{
 		// part of Nextcloud AIO. We pin an exact date rather than "latest" —
 		// a floating tag would make an installation non-reproducible, which is
 		// the rule this file enforces.
-		Nom: "talk-recording", Image: "docker.io/nextcloud/aio-talk-recording:20261029_171813@sha256:4c706359e025640c2415fd0321b0ed8b4cd3a8b154193eb170343bb1ed8f089d",
+		Nom: "talk-recording", Image: "docker.io/nextcloud/aio-talk-recording:20261218_164617@sha256:7b9337e9834e3c926bd476e39d2845a2e271cd6981c86b0ad00c983bafb6ff3d",
 		Module: "internal/recording", Role: "server-side call recording for Talk", Licence: "AGPL-3.0-or-later",
 	},
 	{
-		Nom: "coturn", Image: "docker.io/coturn/coturn:4.18@sha256:bbefd3e1fdfdc0d58770fe01b581fd8b00d9f3a5580d00acb77cf719a6bc78e3",
+		Nom: "coturn", Image: "docker.io/coturn/coturn:4.19.2@sha256:ccdbc51e6f072130b0fc9eebda21f8d026d0a25581746c52557e887818011a3f",
 		Module: "internal/talk", Role: "Talk: TURN/STUN relay", Licence: "BSD-3-Clause",
 	},
 	{
-		Nom: "nats", Image: "docker.io/library/nats:2.15.2@sha256:b6c40dcfe5ae9174dcafa9c43f800afb93b8b0ffcde02ac00efc6b66031d9a50",
+		Nom: "nats", Image: "docker.io/library/nats:2.15.4@sha256:a12897667ebef56d372cf2d3cc18bdea3491c1af362e641e28668f71e83fe23d",
 		Module: "internal/talk", Role: "Talk: signaling messaging", Licence: "Apache-2.0",
 	},
 	{
-		Nom: "openbao", Image: "docker.io/openbao/openbao:2.7.2@sha256:5046911075e137e154ce49ab051502f4ec7cf367d484ae4a4dce665d9b90561f",
+		Nom: "openbao", Image: "docker.io/openbao/openbao:2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908",
 		Module: "internal/vault", Role: "secrets vault: centralization, rotation, audit", Licence: "MPL-2.0",
 	},
 	{
@@ -170,7 +170,7 @@ var Registry = []Composant{
 		Module: "internal/office", Role: "document editing", Licence: "AGPL-3.0-or-later",
 	},
 	{
-		Nom: "valkey", Image: "docker.io/valkey/valkey:9.2@sha256:247b5e730bdc9dc29fddb8274d1731b203a1a1a46af63eae3a9d55b4bf74853f",
+		Nom: "valkey", Image: "docker.io/valkey/valkey:9.2.2@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91",
 		Module: "internal/data", Role: "cache and shared state", Licence: "BSD-3-Clause",
 	},
 	{
@@ -181,7 +181,12 @@ var Registry = []Composant{
 		// docs/stalwart-1.0.md, and the plan refuses the bump for a RUNNING
 		// component until --allow-major-migration is passed. Bumping this pin
 		// without migrating first leaves the mail pod in CrashLoopBackOff.
-		Nom: "stalwart", Image: "docker.io/stalwartlabs/stalwart:v1.0.3@sha256:73c684a84c24f5b4206ec266a8deb8986fe44a9f623997e07f084388d943c8bd",
+		//
+		// 1.x → 1.x IS MIGRATED IN PLACE: a store created by 1.0.3 and booted
+		// on 1.3.1 answers /healthz/live after the server's own migration.
+		// The permissions that 1.2 and 1.3 add to the default roles are added
+		// by STALWART_UPDATE_ROLE_PERMISSIONS=true, set in the Deployment.
+		Nom: "stalwart", Image: "docker.io/stalwartlabs/stalwart:v1.3.1@sha256:da0483a0799aee8ceba5233e85c89ca7aff26ad07c4b14aeab4c56a2e37d402a",
 		Module: "internal/mail", Role: "mail: inbound SMTP, IMAP, filters", Licence: "AGPL-3.0-only",
 	},
 	{
@@ -205,6 +210,35 @@ var Registry = []Composant{
 		Nom: "oauth2-proxy", Image: "quay.io/oauth2-proxy/oauth2-proxy:v7.15.6@sha256:c3415e8660af553f5e18f5d90db050614c02493c0ac6260ac59442f6d9b12048",
 		Module: "internal/modules/longhornui",
 		Role:   "Put a single sign-on in front of the Longhorn interface, which has none", Licence: "MIT",
+	},
+
+	// THE STATIC SERVER OF THE OPTIONAL "website" MODULE. It serves a handful
+	// of embedded files and executes no script, so nginx does the job with the
+	// smallest surface available; the module never talks to it beyond HTTP.
+	//
+	// WHY THE ALPINE VARIANT: the Debian-based tags ship a shell and a package
+	// manager the page does not need, and the scanned attack surface of a
+	// public-facing container is the whole argument.
+	{
+		Nom: "nginx", Image: "docker.io/library/nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8",
+		Module: "internal/modules/website",
+		Role:   "Serve the static landing page of the optional website module, nothing else", Licence: "BSD-2-Clause",
+	},
+
+	// PROJECT MANAGEMENT, the optional "openproject" module.
+	//
+	// THE -slim VARIANT, which is what the upstream Helm chart and compose files
+	// run: web, worker and seeder are separate processes, and the image carries
+	// no PostgreSQL or memcached of its own — the suite provides the database.
+	// PINNED BY DIGEST: the multi-architecture index of 17.9.8-slim (amd64 and
+	// arm64), read from Docker Hub on 2026-11-21.
+	//
+	// LICENCE: the project README says "the GNU General Public License version
+	// 3", with no "or any later version"; GitHub labels it GPL-3.0.
+	{
+		Nom: "openproject", Image: "docker.io/openproject/openproject:17.9.8-slim@sha256:9555489b1ec84c53275dbf63c4c101e7002222e6f273d7fc10e8ff18f8f726c0",
+		Module: "internal/modules/openproject",
+		Role:   "Project management: work packages, Gantt charts, boards, time tracking", Licence: "GPL-3.0-only",
 	},
 }
 

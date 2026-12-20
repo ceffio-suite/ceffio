@@ -132,6 +132,11 @@ func decoupe(tag string) ([]int, string, bool) {
 			suffixe = ""
 		}
 	}
+	// LES ÉTIQUETTES DE DATE DE TALK-RECORDING (20261029_171813) séparent le
+	// jour de l'heure par un souligné. `decoupe` les documentait comparables,
+	// mais ne découpait que sur le point : le contrôleur répondait « à décider »
+	// devant une étiquette dont l'ordre est pourtant évident.
+	noyau = strings.ReplaceAll(noyau, "_", ".")
 	var nombres []int
 	for _, champ := range strings.Split(noyau, ".") {
 		n, err := strconv.Atoi(champ)
