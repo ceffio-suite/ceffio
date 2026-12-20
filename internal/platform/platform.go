@@ -91,7 +91,7 @@ func adopterNamespaces(ctx context.Context) error {
 		relNS     = "ceffio-system"
 		managedBy = "Helm"
 	)
-	for _, ns := range []string{"ceffio-vault"} {
+	for _, ns := range namespacesAAdopter {
 		// Only act if it exists: --ignore-not-found makes the check a no-op
 		// otherwise, and we must not create it here (the chart does that).
 		verif := k8s.Command(ctx, "kubectl", "get", "namespace", ns,
@@ -121,6 +121,21 @@ func adopterNamespaces(ctx context.Context) error {
 	}
 	return nil
 }
+
+// namespacesAAdopter are the namespaces the chart declares and that an
+// installation may already hold WITHOUT Helm's ownership metadata:
+//
+//   - ceffio-vault: created by the OpenBao Helm release's --create-namespace;
+//   - ceffio-website: created by the optional website module on an
+//     installation that predates the chart entry (a module labels it
+//     app.kubernetes.io/managed-by=ceffio, not Helm). Missing it stops the
+//     0.12.0 upgrade with "Namespace ceffio-website ... cannot be imported
+//     into the current release".
+//
+// A namespace this list forgets is not a cosmetic omission: Helm will refuse
+// the upgrade, so a new chart namespace that a module can create must be
+// added here too.
+var namespacesAAdopter = []string{"ceffio-vault", "ceffio-website"}
 
 // embeddedChart extracts the "ceffio" chart from the embedded FS to a
 // temporary folder and returns its path. Keeps the deployment self-contained.
