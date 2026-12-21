@@ -127,7 +127,10 @@ var Registry = []Composant{
 		Module: "internal/talk", Role: "Talk: session coordination", Licence: "AGPL-3.0-or-later",
 	},
 	{
-		Nom: "janus", Image: "ghcr.io/ceffio-suite/janus-gateway:1.4.3-2@sha256:0034ce2f7f24071ee1da55eadbc92b90347b6c1491e52f68ed1ecf6cbe029ea5",
+		// v1.4.3-3 and not v1.4.3-2: its base image is Alpine 3.25 (3.24 for
+		// v1.4.3-2), and it is the first tag cut after the weekly scan was
+		// repaired. The scan of this image passes.
+		Nom: "janus", Image: "ghcr.io/ceffio-suite/janus-gateway:1.4.3-3@sha256:08e93d6185f654bd9d5e9e5a884cbc8748effb62d0ddcda17bc4119c00e97682",
 		Module: "internal/talk", Role: "Talk: SFU, media transport", Licence: "GPL-3.0-only",
 	},
 	{
