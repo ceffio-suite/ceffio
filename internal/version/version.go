@@ -127,7 +127,10 @@ var Registry = []Composant{
 		Module: "internal/talk", Role: "Talk: session coordination", Licence: "AGPL-3.0-or-later",
 	},
 	{
-		Nom: "janus", Image: "ghcr.io/ceffio-suite/janus-gateway:1.4.3-2@sha256:0034ce2f7f24071ee1da55eadbc92b90347b6c1491e52f68ed1ecf6cbe029ea5",
+		// v1.4.3-3 and not v1.4.3-2: its base image is Alpine 3.25 (3.24 for
+		// v1.4.3-2), and it is the first tag cut after the weekly scan was
+		// repaired. The scan of this image passes.
+		Nom: "janus", Image: "ghcr.io/ceffio-suite/janus-gateway:1.4.3-3@sha256:08e93d6185f654bd9d5e9e5a884cbc8748effb62d0ddcda17bc4119c00e97682",
 		Module: "internal/talk", Role: "Talk: SFU, media transport", Licence: "GPL-3.0-only",
 	},
 	{
@@ -141,7 +144,11 @@ var Registry = []Composant{
 		// be as immutable as the guarantee it carries.
 		// v0.8.5 and not v0.8.4: the scan refused v0.8.4, whose base image carried
 		// the Python 3.12.15 of CVE-2026-115557. v0.8.5 ships 3.12.16 and passes.
-		Nom: "ceffio-capture", Image: "ghcr.io/ceffio-suite/ceffio-capture:v0.8.5@sha256:f94074f8d4b87633dcb3dde212cd54414f9f209f9316d9e7f5ca967dc4a9a9fb",
+		// v0.8.6: the FFmpeg 8.1.1 wheel of av 17.1.0 (v0.8.5) carried two
+		// critical CVEs fixed in FFmpeg 9.1: CVE-2026-135736 and CVE-2026-135743.
+		// av 19.1.0 (with aiortc 1.16.0, which widens its av bound to <20) ships
+		// FFmpeg 9.1 and the weekly scan of v0.8.6 passes.
+		Nom: "ceffio-capture", Image: "ghcr.io/ceffio-suite/ceffio-capture:v0.8.6@sha256:96a5796ebcc30c603fa9062cf462412e7539d00acb5dad4ff2a97a58027559a1",
 		Module: "internal/capture", Role: "per-participant audio capture and CPU transcription", Licence: "AGPL-3.0-or-later",
 	},
 	{
